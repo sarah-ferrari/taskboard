@@ -59,4 +59,3 @@ def update_task(task_id: TaskId, payload: TaskUpdate) -> Task:
 def delete_task(task_id: TaskId) -> None:
     _get_or_404(task_id)
     del _tasks[task_id]
-    return None
