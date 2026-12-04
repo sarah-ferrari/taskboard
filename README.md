@@ -75,3 +75,7 @@ taskboard/
 - **status**: one of `todo`, `in_progress`, `done` (default `todo`), never `null` (`422` if violated).
 - **Unknown fields** (e.g. `id`, `owner`): forbidden (`422` if sent).
 - **task_id** (path parameter): positive integer (`>= 1`); `422` if invalid/non-positive, `404` if unknown.
+
+## Project Dashboard
+
+- [Google Docs Dashboard](https://docs.google.com/document/d/1RUzwixH61_eJST67PZNVdaMHzs9OeqmiwuGoSfSMABw/edit?usp=sharing)
