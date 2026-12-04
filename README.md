@@ -1,6 +1,6 @@
 # TaskBoard v0.1
 
-![CI] (https://github.com/sarah-ferrari/taskboard/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/sarah-ferrari/taskboard/actions/workflows/ci.yml/badge.svg)
 
 
 ## Purpose
