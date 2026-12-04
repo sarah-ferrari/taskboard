@@ -1,5 +1,8 @@
 # TaskBoard v0.1
 
+![CI] (https://github.com/sarah-ferrari/taskboard/actions/workflows/ci.yml/badge.svg)
+
+
 ## Purpose
 
 TaskBoard is a simple CRUD REST API built with FastAPI to create, list, update, and delete tasks.
