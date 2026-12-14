@@ -7,6 +7,10 @@
 
 TaskBoard is a simple CRUD REST API built with FastAPI to create, list, update, and delete tasks.
 
+## Authentication
+
+Requests to `/tasks` require an `X-API-Key` header matching `TASKBOARD_API_KEY`.
+
 ## Requirements
 - Python 3.11+
 
