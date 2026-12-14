@@ -43,11 +43,11 @@ flowchart LR
 
 | ID | Element | STRIDE | Threat | L | I | Risk | Response |
 |----|---------|--------|--------|---|---|------|----------|
-| T1 | F1 (API client -> TaskBoard API) | S | An unauthenticated attacker on the Internet calls `/tasks` endpoints directly, reading or modifying all tasks without authorization. | 3 | 3 | 9 | Mitigate: API key (Step 4) |
-| T2 | F1 (API client -> TaskBoard API) | I | An attacker sends a malformed JSON payload or triggers verbose error responses on the API, exposing internal stack traces or implementation details. | 3 | 2 | 6 | Mitigate: Safe error handling |
-| T3 | F1 (API client -> TaskBoard API) | D | An attacker floods `/tasks` with high-volume requests or huge payloads (such as a 10 MB title), exhausting memory or CPU and making the API unavailable. | 3 | 2 | 6 | Mitigate: Request size and rate limits |
-| T4 | F4 (Developer -> Git Repository) | T | An attacker with compromised developer credentials pushes malicious code or alters `.github/workflows/ci.yml` to weaken checks and inject backdoors. | 2 | 3 | 6 | Mitigate: Branch protection and PR review |
-| T5 | CI Runner | E | A malicious workflow or compromised step inside the CI runner escalates privileges or accesses repository/environment secrets beyond `contents: read`. | 2 | 3 | 6 | Mitigate: Least-privilege permissions and SHA pinning |
+| T1 | F1 (API client -> TaskBoard API) | S | An unauthenticated attacker on the Internet calls `/tasks` endpoints directly, reading or modifying all tasks without authorization. | 3 | 3 | 9 | Mitigate: SR-1 (API key, Step 4) |
+| T2 | F1 (API client -> TaskBoard API) | I | An attacker sends a malformed JSON payload or triggers verbose error responses on the API, exposing internal stack traces or implementation details. | 3 | 2 | 6 | Mitigate: SR-2 (Safe error handling) |
+| T3 | F1 (API client -> TaskBoard API) | D | An attacker floods `/tasks` with high-volume requests or huge payloads (such as a 10 MB title), exhausting memory or CPU and making the API unavailable. | 3 | 2 | 6 | Mitigate: SR-3 (Request size limits) |
+| T4 | F4 (Developer -> Git Repository) | T | An attacker with compromised developer credentials pushes malicious code or alters `.github/workflows/ci.yml` to weaken checks and inject backdoors. | 2 | 3 | 6 | Mitigate: SR-4 (Branch protection and PR review) |
+| T5 | CI Runner | E | A malicious workflow or compromised step inside the CI runner escalates privileges or accesses repository/environment secrets beyond `contents: read`. | 2 | 3 | 6 | Mitigate: SR-5 (Least-privilege permissions and SHA pinning) |
 | T6 | F2 (TaskBoard API -> Tasks DB) | T | An attacker exploiting an API flaw tampers with task records in `Tasks DB`, altering or deleting data belonging to other users. | 2 | 3 | 6 | Mitigate: Input validation and access checks |
 | T7 | F2 (TaskBoard API -> Tasks DB) | D | A flaw or resource exhaustion in `TaskBoard API` floods `Tasks DB` with writes or locks, degrading or stopping task persistence. | 2 | 2 | 4 | Mitigate: Query bounds and timeouts |
 | T8 | F3 (TaskBoard API -> Application Logs) | R | An attacker deletes or modifies tasks and denies the action because `Application Logs` lack a tamper-evident audit trail of who performed the action. | 2 | 2 | 4 | Mitigate: Structured audit logging |
