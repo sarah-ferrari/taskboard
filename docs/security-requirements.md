@@ -4,7 +4,7 @@
 - **Threat:** T1 (Spoofing, risk 9)
 - **Requirement:** The API rejects every request to `/tasks` that does not carry a valid API key in the `X-API-Key` header, with status `401`. If no key is configured on the server, the API rejects every request to `/tasks` with status `503`.
 - **ASVS 5.0:** V6 Authentication
-- **Verified by:** `tests/test_auth.py` (Step 4)
+- **Verified by:** `tests/test_auth.py`
 - **Abuse story:** As an anonymous attacker, I send `GET /tasks` without any key so that I can read every task. Expected result: `401`, no data.
 
 ## SR-2 API error responses never expose internal details
